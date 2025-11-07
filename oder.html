@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đặt Hàng — Shop Hoàng Anh Luxury</title>
+  <link rel="shortcut icon" href="https://thanhchinh.edu.vn/img/bluemoon.ico" type="image/x-icon">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial;
+      line-height:1.5;
+      color:#111;
+      background:linear-gradient(135deg,#e0eafc,#cfdef3);
+      background-size:200% 200%;
+      animation:bgShift 15s ease infinite;
+      min-height:100vh;
+    }
+    @keyframes bgShift{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+    header{
+      background:linear-gradient(90deg,#5c67f2 0%,#a47cf3 100%);
+      padding:22px 6%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      color:#fff;
+    }
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+    .logo{
+      width:48px;height:48px;border-radius:10px;background:#ffffff33;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:20px;
+    }
+    .nav{display:flex;gap:20px}
+    .nav a{color:#fff;text-decoration:none;font-weight:600;transition:opacity .3s}
+    .nav a:hover{opacity:.7}
+    main{padding:40px 6%;max-width:700px;margin:auto;background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,0.08)}
+    h1{text-align:center;margin-bottom:24px;font-size:30px;color:#111}
+    form{display:flex;flex-direction:column;gap:16px}
+    label{font-weight:600;margin-bottom:4px}
+    input,textarea,select{
+      padding:10px 12px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      font-size:15px;
+      width:100%;
+    }
+    button{
+      background:#111;
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      padding:12px;
+      font-weight:700;
+      cursor:pointer;
+      transition:background .3s;
+    }
+    button:hover{background:#333}
+    .stars{display:flex;gap:6px;font-size:22px;cursor:pointer;justify-content:center;margin:10px 0}
+    .stars span{color:#ccc;transition:color .3s}
+    .stars span.active{color:#ffd700}
+    footer{padding:28px 6%;text-align:center;color:#6b7280;font-size:14px;margin-top:40px}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <div class="logo">HA</div>
+      <div>
+        <div style="font-weight:800">Shop Hoàng Anh Luxury</div>
+        <div style="font-size:12px;opacity:.9">Đặt hàng ngay hôm nay</div>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Trang chủ</a>
+      <a href="phukie.html">Phụ kiện</a>
+      <a href="giay.html">Giày Dép</a>
+      <a href="lienhe.html">Liên hệ</a>
+       <a href="oder.html">Đặt hàng</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Đặt Hàng Ngay</h1>
+    <form id="orderForm">
+      <div>
+        <label>Họ và tên</label>
+        <input type="text" name="name" required placeholder="Nguyễn Văn A">
+      </div>
+      <div>
+        <label>Số điện thoại</label>
+        <input type="tel" name="phone" required placeholder="0964xxxxxx">
+      </div>
+      <div>
+        <label>Địa chỉ giao hàng</label>
+        <input type="text" name="address" required placeholder="Số 10 Nguyễn Trãi, Hà Nội">
+      </div>
+      <div>
+        <label>Sản phẩm</label>
+        <input type="text" id="productName" name="product" readonly style="background:#f5f5f5;font-weight:600">
+      </div>
+      <div>
+        <label>Ghi chú</label>
+        <textarea rows="3" name="note" placeholder="Ví dụ: Giao buổi sáng, gọi trước khi giao..."></textarea>
+      </div>
+      <div>
+        <label>Đánh giá sau khi nhận hàng</label>
+        <div class="stars" id="stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <textarea rows="3" name="review" placeholder="Hàng đẹp, đúng mô tả..."></textarea>
+      </div>
+      <button type="submit">Gửi đơn hàng</button>
+    </form>
+  </main>
+
+  <footer>
+    © 2025 Shop Hoàng Anh Luxury — Cảm ơn bạn đã mua hàng 💖
+  </footer>
+
+  <script>
+    // Đọc tên sản phẩm từ URL
+    const params = new URLSearchParams(window.location.search);
+    const product = params.get("sp");
+    if (product) document.getElementById("productName").value = decodeURIComponent(product);
+
+    // Xử lý đánh giá sao
+    const stars = document.querySelectorAll("#stars span");
+    stars.forEach((star, i) => {
+      star.addEventListener("click", () => {
+        stars.forEach((s, j) => s.classList.toggle("active", j <= i));
+      });
+    });
+
+    // Form gửi
+    document.getElementById("orderForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      alert("✅ Đơn hàng của bạn đã được gửi thành công!\nCảm ơn bạn đã mua hàng tại Shop Hoàng Anh Luxury.");
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
